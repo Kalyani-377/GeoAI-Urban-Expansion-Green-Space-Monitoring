@@ -1,0 +1,100 @@
+:root {
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  color-scheme: dark;
+
+  --bg-app: #090e19;
+  --bg-sidebar: #0c1321;
+  --bg-surface: #101827;
+  --bg-surface-hover: #162435;
+  --bg-elevated: #141f31;
+  --bg-active: #1c293a;
+  --bg-icon: #202d38;
+  --bg-hero:
+    radial-gradient(ellipse at 85% 35%, #263f374c, transparent 38%),
+    linear-gradient(120deg, #151f30, #101b27);
+  --border-subtle: #1e293b;
+  --border-card: #263449;
+  --border-strong: #2b3a4e;
+  --border-hover: #799c5b;
+  --text-primary: #e8edf7;
+  --text-secondary: #a1aec2;
+  --text-muted: #8390a6;
+  --text-dim: #758198;
+  --accent: #b8f36b;
+  --accent-bright: #c7ff80;
+  --accent-brand-bg: #b8f36b;
+  --accent-brand-ink: #101a0b;
+  --map-bg: #0f172a;
+  --basemap-filter: invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(25%);
+  --basemap-overlay-filter: var(--basemap-filter);
+  --badge-bg: rgba(9, 14, 25, 0.86);
+  --swatch-border: rgba(255, 255, 255, 0.25);
+  --orbit-color: #9ce5a05a;
+  --orbit-two-color: #b8f36b45;
+  --card-shadow: none;
+
+  color: var(--text-primary);
+  background: var(--bg-app);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-app: #f4f7fb;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f0f6ec;
+  --bg-elevated: #f1f5f9;
+  --bg-active: #eaf5de;
+  --bg-icon: #eaf5de;
+  --bg-hero:
+    radial-gradient(ellipse at 85% 35%, rgba(101, 163, 13, 0.14), transparent 42%),
+    linear-gradient(120deg, #ffffff, #eef5ea);
+  --border-subtle: #e2e8f0;
+  --border-card: #dce4ee;
+  --border-strong: #cbd5e1;
+  --border-hover: #65a30d;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --accent: #4d7c0f;
+  --accent-bright: #3f6212;
+  --accent-brand-bg: #b8f36b;
+  --accent-brand-ink: #101a0b;
+  --map-bg: #e2e8f0;
+  --basemap-filter: brightness(96%) contrast(98%) saturate(85%);
+  --basemap-overlay-filter: brightness(90%) contrast(102%) saturate(35%);
+  --badge-bg: rgba(255, 255, 255, 0.92);
+  --swatch-border: rgba(15, 23, 42, 0.22);
+  --orbit-color: rgba(77, 124, 15, 0.35);
+  --orbit-two-color: rgba(101, 163, 13, 0.3);
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button {
+  font: inherit;
+}
