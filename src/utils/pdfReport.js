@@ -201,12 +201,12 @@ export function generateProjectPdfReport({
         );
     }
 
-    drawHeading("4. Future Scope");
+    drawHeading("4. Methodology & Spectral Formulas");
     drawParagraph(
-        "Planned: Annual 2018-2025 time-series comparison; supervised land-cover classification using Random Forest; 2030 urban growth forecasting using Cellular Automata or Markov models."
+        "Sentinel-2 SR imagery from 2018 and 2025 was cloud-masked. NDVI = (B8 - B4) / (B8 + B4); NDBI = (B11 - B8) / (B11 + B8). Pixel-wise changes were classified using thresholds: dNDVI < -0.1 indicates vegetation decrease, dNDVI > +0.1 indicates vegetation increase, and values between indicate minimal change. Potential hotspots combine dNDVI < -0.1 with dNDBI > +0.1. Areas are calculated in hectares and km^2."
     );
     drawParagraph(
-        "Available: Downloadable PDF summary reports containing validated study-area metrics and selected-area snapshots."
+        "NDVI and NDBI describe spectral surface characteristics; they do not independently confirm land use or building construction."
     );
 
     drawHeading("5. Interpretation & Limitations");

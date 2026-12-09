@@ -43,7 +43,6 @@ const navigation = [
   "Satellite Comparison",
   "Vegetation Analysis",
   "Urban Expansion",
-  "Future Scope",
 ];
 
 const sectionConfig = {
@@ -113,50 +112,7 @@ const sectionConfig = {
       },
     ],
   },
-  "Future Scope": {
-    title: "Future Scope",
-    subtitle: "Projects / Hyderabad / Future Scope",
-    defaultLayer: "true2018",
-  },
 };
-
-const futureFeatures = [
-  {
-    title: "More Recent Satellite Images",
-    detail:
-      "Add monthly or yearly Sentinel-2 images to track changes beyond 2025.",
-  },
-  {
-    title: "Land Cover Map",
-    detail:
-      "Classify water, vegetation, built-up areas, cropland, and bare land.",
-  },
-  {
-    title: "New Indicators",
-    detail:
-      "Include NDWI for water, NDSI for soil, and EVI for vegetation health.",
-  },
-  {
-    title: "Location Comparison",
-    detail:
-      "Compare selected Hyderabad localities using growth and vegetation charts.",
-  },
-  {
-    title: "Change Alerts",
-    detail:
-      "Highlight areas with rapid vegetation loss or recent built-up growth.",
-  },
-  {
-    title: "Future Growth Prediction",
-    detail:
-      "Use historical satellite data to estimate possible urban growth after 2025.",
-  },
-  {
-    title: "Map and Data Export",
-    detail:
-      "Download maps, charts, GeoTIFF results, and analysis reports.",
-  },
-];
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("Overview");
@@ -197,7 +153,7 @@ export default function App() {
   const navigateTo = (section) => {
     setActiveSection(section);
     const nextLayer = sectionConfig[section]?.defaultLayer;
-    if (nextLayer && section !== "Future Scope") {
+    if (nextLayer) {
       setMapLayer(nextLayer);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -379,15 +335,13 @@ export default function App() {
           </section>
         )}
 
-        {activeSection !== "Future Scope" && (
-          <GeoAIMap
-            selectedLayer={mapLayer}
-            onSelectLayer={setMapLayer}
-            theme={theme}
-            onRasterTotals={handleRasterTotals}
-            onAreaAnalyzed={handleAreaAnalyzed}
-          />
-        )}
+        <GeoAIMap
+          selectedLayer={mapLayer}
+          onSelectLayer={setMapLayer}
+          theme={theme}
+          onRasterTotals={handleRasterTotals}
+          onAreaAnalyzed={handleAreaAnalyzed}
+        />
 
         {(activeSection === "Overview" ||
           activeSection === "Vegetation Analysis" ||
@@ -398,25 +352,6 @@ export default function App() {
             selectedArea={selectedAreaInfo.area}
             areaStats={selectedAreaInfo.stats}
           />
-        )}
-
-        {activeSection === "Future Scope" && (
-          <>
-            <section className="section-heading">
-              <div>
-                <h2>What Can Be Added</h2>
-              </div>
-            </section>
-
-            <section className="roadmap-grid">
-              {futureFeatures.map((feature) => (
-                <article className="roadmap-card" key={feature.title}>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.detail}</p>
-                </article>
-              ))}
-            </section>
-          </>
         )}
 
       </main>
